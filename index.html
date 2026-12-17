@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Clothes Shop - English Shopping Practice</title>
+<style>
+:root{
+  --ink:#26334a;--muted:#718096;--blue:#4778c7;--blue-dark:#315fa8;
+  --cream:#fffaf2;--pink:#ffe9ed;--mint:#e8f6ef;--line:#e8eaf0;
+  --shadow:0 12px 30px rgba(50,65,95,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-size:16px}
+header{background:linear-gradient(120deg,#fff8ee,#fcecf0);padding:24px 5vw 20px;border-bottom:1px solid #f0e8e5}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:18px;max-width:1400px;margin:auto}
+h1{font-size:clamp(26px,3vw,38px);margin:0;color:#24569a;letter-spacing:.2px}
+.subtitle{margin:8px 0 0;color:#68758a;font-size:15px}
+.pill{background:white;border:1px solid #e7eaf1;border-radius:999px;padding:9px 15px;font-weight:700;white-space:nowrap}
+main{max-width:1400px;margin:24px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+.shop-panel,.side-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.shop-panel{padding:22px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+h2{font-size:22px;margin:0}
+.small{font-size:13px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter{border:1px solid #dfe5ef;background:#fff;color:#53627a;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px}
+.filter.active,.filter:hover{background:#eaf1ff;border-color:#b8cdf4;color:#28599f}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.product{border:1px solid #e9edf3;border-radius:16px;padding:13px;display:flex;flex-direction:column;min-width:0;transition:.18s}
+.product:hover{transform:translateY(-3px);box-shadow:0 8px 20px #26334a12}
+.product-emoji{height:112px;border-radius:12px;background:linear-gradient(145deg,#f4f7ff,#fff0f2);display:grid;place-items:center;font-size:62px;margin-bottom:12px}
+.product h3{font-size:17px;margin:0 0 4px}
+.cn{font-size:13px;color:var(--muted);margin-bottom:10px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.price{font-weight:800;color:#d46b61;font-size:18px}
+.add{border:0;background:var(--blue);color:white;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}
+.add:hover{background:var(--blue-dark)}
+.add:focus-visible,.filter:focus-visible,button:focus-visible{outline:3px solid #f5bf62;outline-offset:2px}
+aside{display:flex;flex-direction:column;gap:16px}
+.side-card{padding:19px}
+.side-card h2{font-size:19px;margin-bottom:13px}
+.budget-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.total{font-size:25px;font-weight:800;color:#2f68b1}
+.progress{height:12px;background:#edf0f5;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#78c9a0,#4b9f83);transition:width .2s}
+.budget-note{margin:9px 0 0;font-size:13px;color:var(--muted)}
+.cart-list{display:flex;flex-direction:column;gap:10px;max-height:260px;overflow:auto}
+.cart-empty{padding:18px 10px;text-align:center;color:#8a95a6;background:#fafbfe;border-radius:12px;font-size:14px}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:8px;padding-bottom:10px;border-bottom:1px solid #edf0f4}
+.cart-name{font-weight:700;font-size:14px}
+.cart-meta{font-size:12px;color:var(--muted);margin-top:3px}
+.qty{display:flex;align-items:center;gap:7px}
+.qty button{width:25px;height:25px;border:1px solid #dce3ed;background:white;border-radius:7px;cursor:pointer}
+.qty span{font-size:13px;min-width:12px;text-align:center}
+.cart-total{display:flex;justify-content:space-between;font-weight:800;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.phrase{background:#f8faff;border:1px solid #e5edfb;border-radius:13px;padding:12px;margin-bottom:10px}
+.phrase:last-child{margin-bottom:0}
+.phrase-num{font-size:12px;color:#4778c7;font-weight:800;margin-bottom:5px}
+.en{font-weight:700;line-height:1.55}
+.cn-hint{font-size:12px;color:#7b8799;margin-top:5px}
+.practice-tip{margin-top:12px;padding:11px 12px;background:#fff8e9;border-radius:11px;color:#85652b;font-size:13px;line-height:1.5}
+.notice{display:none;margin:0 0 16px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14px}
+.notice.error{display:block;background:#fff0ef;color:#b94d45;border:1px solid #ffd4d0}
+.notice.success{display:block;background:#edfaf2;color:#287a50;border:1px solid #ccebd9}
+.checkout{width:100%;margin-top:14px;padding:12px;border:0;border-radius:11px;background:#2f8b69;color:white;font-weight:800;font-size:15px;cursor:pointer}
+.checkout:disabled{background:#c4cbd4;cursor:not-allowed}
+footer{text-align:center;color:#98a1af;font-size:12px;padding:6px 20px 25px}
+@media(max-width:980px){main{grid-template-columns:1fr}.products{grid-template-columns:repeat(3,minmax(0,1fr))}aside{display:grid;grid-template-columns:1fr 1fr}.phrases-card{grid-column:1/-1}}
+@media(max-width:620px){.topline{align-items:flex-start;flex-direction:column}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-panel{padding:15px}main{padding:0 12px}.side-card{padding:15px}aside{display:flex}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <div>
+      <h1>🛍️ Mini Clothes Shop!</h1>
+      <p class="subtitle">Let's shop in English! 选择喜欢的衣物，练习用英语购物吧。</p>
+    </div>
+    <div class="pill">💰 Spending limit / 购物限额：¥200</div>
+  </div>
+</header>
+
+<main>
+  <section class="shop-panel">
+    <div class="section-head">
+      <div><h2>Choose Your Clothes</h2><div class="small">点击 Add to cart，把衣物加入购物车</div></div>
+      <span class="pill">👕 服装小商店</span>
+    </div>
+    <div class="filters" aria-label="衣物分类">
+      <button class="filter active" data-filter="all">All 全部</button>
+      <button class="filter" data-filter="tops">Tops 上衣</button>
+      <button class="filter" data-filter="bottoms">Bottoms 下装</button>
+      <button class="filter" data-filter="shoes">Shoes 鞋子</button>
+      <button class="filter" data-filter="accessories">Accessories 配饰</button>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <div class="products" id="products">
+      <article class="product" data-category="tops" data-id="tshirt" data-name="T-shirt" data-cn="T恤" data-price="39" data-emoji="👕">
+        <div class="product-emoji">👕</div><h3>T-shirt</h3><div class="cn">T恤 · Clothes</div>
+        <div class="product-bottom"><span class="price">¥39</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="tops" data-id="shirt" data-name="Shirt" data-cn="衬衫" data-price="59" data-emoji="👔">
+        <div class="product-emoji">👔</div><h3>Shirt</h3><div class="cn">衬衫 · Clothes</div>
+        <div class="product-bottom"><span class="price">¥59</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="tops" data-id="sweater" data-name="Sweater" data-cn="毛衣" data-price="79" data-emoji="🧶">
+        <div class="product-emoji">🧶</div><h3>Sweater</h3><div class="cn">毛衣 · Clothes</div>
+        <div class="product-bottom"><span class="price">¥79</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="tops" data-id="jacket" data-name="Jacket" data-cn="夹克" data-price="99" data-emoji="🧥">
+        <div class="product-emoji">🧥</div><h3>Jacket</h3><div class="cn">夹克 · Clothes</div>
+        <div class="product-bottom"><span class="price">¥99</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="bottoms" data-id="skirt" data-name="Skirt" data-cn="短裙" data-price="49" data-emoji="👗">
+        <div class="product-emoji">👗</div><h3>Skirt</h3><div class="cn">短裙 · Clothes</div>
+        <div class="product-bottom"><span class="price">¥49</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="bottoms" data-id="trousers" data-name="Trousers" data-cn="长裤" data-price="69" data-emoji="👖">
+        <div class="product-emoji">👖</div><h3>Trousers</h3><div class="cn">长裤 · Clothes</div>
+        <div class="product-bottom"><span class="price">¥69</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="shoes" data-id="shoes" data-name="Shoes" data-cn="鞋子" data-price="89" data-emoji="👟">
+        <div class="product-emoji">👟</div><h3>Shoes</h3><div class="cn">鞋子 · Shoes</div>
+        <div class="product-bottom"><span class="price">¥89</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="accessories" data-id="hat" data-name="Hat" data-cn="帽子" data-price="25" data-emoji="🧢">
+        <div class="product-emoji">🧢</div><h3>Hat</h3><div class="cn">帽子 · Accessories</div>
+        <div class="product-bottom"><span class="price">¥25</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="accessories" data-id="socks" data-name="Socks" data-cn="袜子" data-price="15" data-emoji="🧦">
+        <div class="product-emoji">🧦</div><h3>Socks</h3><div class="cn">袜子 · Accessories</div>
+        <div class="product-bottom"><span class="price">¥15</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="accessories" data-id="scarf" data-name="Scarf" data-cn="围巾" data-price="35" data-emoji="🧣">
+        <div class="product-emoji">🧣</div><h3>Scarf</h3><div class="cn">围巾 · Accessories</div>
+        <div class="product-bottom"><span class="price">¥35</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="accessories" data-id="dress" data-name="Dress" data-cn="连衣裙" data-price="89" data-emoji="👚">
+        <div class="product-emoji">👚</div><h3>Dress</h3><div class="cn">连衣裙 · Clothes</div>
+        <div class="product-bottom"><span class="price">¥89</span><button class="add">＋ Add</button></div>
+      </article>
+      <article class="product" data-category="accessories" data-id="boots" data-name="Boots" data-cn="靴子" data-price="109" data-emoji="🥾">
+        <div class="product-emoji">🥾</div><h3>Boots</h3><div class="cn">靴子 · Shoes</div>
+        <div class="product-bottom"><span class="price">¥109</span><button class="add">＋ Add</button></div>
+      </article>
+    </div>
+  </section>
+
+  <aside>
+    <section class="side-card">
+      <h2>🛒 Shopping Cart 购物车</h2>
+      <div class="budget-top"><span class="small">Your total / 当前总价</span><span class="total" id="total">¥0</span></div>
+      <div class="progress"><div class="progress-fill" id="progress"></div></div>
+      <p class="budget-note" id="budgetText">还可以购买 ¥200 的衣物。</p>
+      <div style="height:14px"></div>
+      <div class="cart-list" id="cart"><div class="cart-empty">Your cart is empty.<br>购物车还是空的，快去挑选吧！</div></div>
+      <div class="cart-total"><span>Total 总计</span><span id="cartTotal">¥0</span></div>
+      <button class="checkout" id="checkout" disabled>Finish Shopping 完成购物</button>
+    </section>
+
+    <section class="side-card phrases-card">
+      <h2>💬 Useful Sentences 购物英语提示</h2>
+      <div class="phrase">
+        <div class="phrase-num">1 · ASK & CHOOSE 询问与选择</div>
+        <div class="en">Can I help you? / What do you want to buy?</div>
+        <div class="en">Yes. I like this / that.</div>
+        <div class="cn-hint">我能帮你吗？/ 你想买什么？——是的，我喜欢这个/那个。</div>
+      </div>
+      <div class="phrase">
+        <div class="phrase-num">2 · ASK THE PRICE 询问价格</div>
+        <div class="en">How much is it? / How much are they?</div>
+        <div class="en">It's ... yuan. / They're ... yuan.</div>
+        <div class="cn-hint">它多少钱？/ 它们多少钱？——它是……元。/ 它们是……元。</div>
+      </div>
+      <div class="phrase">
+        <div class="phrase-num">3 · MAKE A DECISION 做出决定</div>
+        <div class="en">That's expensive / cheap!</div>
+        <div class="en">OK. Let's take it.</div>
+        <div class="cn-hint">那真贵/便宜！——好的，我们买它吧。</div>
+      </div>
+      <div class="practice-tip">🌟 Practice tip：先和同学扮演店员与顾客，再用上面的句式询问价格、表达喜好并完成购物。</div>
+    </section>
+  </aside>
+</main>
+<footer>Mini Clothes Shop · Learn English by shopping · Budget: ¥200</footer>
+
+<script>
+const LIMIT = 200;
+const cart = {};
+const notice = document.getElementById('notice');
+const products = [...document.querySelectorAll('.product')];
+
+function totalPrice(){
+  return Object.values(cart).reduce((sum,item)=>sum + item.price * item.qty,0);
+}
+function showNotice(message,type='error'){
+  notice.textContent=message;
+  notice.className='notice '+type;
+}
+function clearNotice(){
+  notice.textContent='';
+  notice.className='notice';
+}
+function addProduct(product){
+  const id=product.dataset.id;
+  const item={id,name:product.dataset.name,cn:product.dataset.cn,price:Number(product.dataset.price),emoji:product.dataset.emoji};
+  const current=totalPrice();
+  if(current+item.price>LIMIT){
+    showNotice(`超出购物限额！${item.name} 需要 ¥${item.price}，当前已选 ¥${current}，限额为 ¥${LIMIT}。请换一件或先从购物车移除商品。`);
+    return;
+  }
+  if(!cart[id]) cart[id]={...item,qty:0};
+  cart[id].qty++;
+  showNotice(`Added! ${item.name} 已加入购物车。`,'success');
+  renderCart();
+}
+function changeQty(id,delta){
+  if(!cart[id]) return;
+  const next=cart[id].qty+delta;
+  if(next<=0) delete cart[id];
+  else cart[id].qty=next;
+  clearNotice();
+  renderCart();
+}
+function renderCart(){
+  const total=totalPrice();
+  document.getElementById('total').textContent=`¥${total}`;
+  document.getElementById('cartTotal').textContent=`¥${total}`;
+  document.getElementById('progress').style.width=`${Math.min(total/LIMIT*100,100)}%`;
+  document.getElementById('budgetText').textContent=total===LIMIT?'刚好达到 ¥200 限额！':`还可以购买 ¥${LIMIT-total} 的衣物。`;
+  const cartEl=document.getElementById('cart');
+  const items=Object.values(cart);
+  if(!items.length){
+    cartEl.innerHTML='<div class="cart-empty">Your cart is empty.<br>购物车还是空的，快去挑选吧！</div>';
+  }else{
+    cartEl.innerHTML=items.map(item=>`
+      <div class="cart-item">
+        <div><div class="cart-name">${item.emoji} ${item.name} <span style="font-weight:400;color:#718096">(${item.cn})</span></div>
+        <div class="cart-meta">¥${item.price} × ${item.qty} = ¥${item.price*item.qty}</div></div>
+        <div class="qty">
+          <button aria-label="减少${item.name}" data-id="${item.id}" data-delta="-1">−</button>
+          <span>${item.qty}</span>
+          <button aria-label="增加${item.name}" data-id="${item.id}" data-delta="1">＋</button>
+        </div>
+      </div>`).join('');
+    cartEl.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+      const delta=Number(btn.dataset.delta);
+      if(delta>0){
+        const item=cart[btn.dataset.id];
+        if(totalPrice()+item.price>LIMIT){
+          showNotice(`不能再增加了：购物总额不能超过 ¥${LIMIT}。`);
+          return;
+        }
+      }
+      changeQty(btn.dataset.id,delta);
+    }));
+  }
+  document.getElementById('checkout').disabled=items.length===0;
+}
+products.forEach(product=>product.querySelector('.add').addEventListener('click',()=>addProduct(product)));
+
+document.querySelectorAll('.filter').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+    button.classList.add('active');
+    products.forEach(product=>{
+      product.style.display=button.dataset.filter==='all'||product.dataset.category===button.dataset.filter?'':'none';
+    });
+  });
+});
+document.getElementById('checkout').addEventListener('click',()=>{
+  const names=Object.values(cart).map(item=>`${item.name} × ${item.qty}`).join('、');
+  showNotice(`Great job! 购物完成：${names}。总价 ¥${totalPrice()}，没有超过 ¥200！`,'success');
+});
+renderCart();
+</script>
+</body>
+</html>
